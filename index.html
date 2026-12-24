@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Казан Мангал — кафе восточной кухни и блюд на огне</title>
+  <style>
+    :root {
+      --bg: #120f0d;
+      --surface: #1d1815;
+      --surface-2: #28211d;
+      --text: #f7f2ec;
+      --muted: #b9aca0;
+      --accent: #e07a22;
+      --accent-hover: #f08b33;
+      --border: rgba(255, 255, 255, 0.1);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(18, 15, 13, 0.85);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px; gap: 16px;
+    }
+    .logo { font-weight: 800; font-size: 1.15rem; letter-spacing: 0.4px; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 22px; font-size: 0.95rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 20px; border-radius: 12px; border: 0; cursor: pointer;
+      font-weight: 600; font-size: 0.95rem; text-decoration: none; transition: 0.2s;
+    }
+    .btn-primary { background: var(--accent); color: #120f0d; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--accent); }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+      background: radial-gradient(circle at 80% 20%, rgba(224, 122, 34, 0.22), transparent 55%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 32px; align-items: center; }
+    .badge {
+      display: inline-block; padding: 6px 12px; border-radius: 999px;
+      background: rgba(224, 122, 34, 0.16); color: #ffb36b; font-size: 0.85rem; margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(2.1rem, 4.5vw, 3.3rem); line-height: 1.12; margin-bottom: 16px; }
+    .hero p { color: var(--muted); font-size: 1.05rem; max-width: 560px; margin-bottom: 24px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .hero-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px; display: grid; gap: 14px;
+    }
+    .stat { display: flex; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .stat:last-child { border-bottom: 0; padding-bottom: 0; }
+    .stat strong { color: var(--accent); font-size: 1.1rem; }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 28px; }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+    .muted { color: var(--muted); }
+
+    /* Tabs */
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab {
+      padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); cursor: pointer; font-weight: 600;
+    }
+    .tab.active { background: var(--accent); color: #120f0d; border-color: var(--accent); }
+
+    /* Menu Grid */
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .dish {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .dish-top { display: flex; justify-content: space-between; gap: 12px; }
+    .dish h3 { font-size: 1.08rem; }
+    .price { font-weight: 700; color: #ffb36b; white-space: nowrap; }
+    .dish p { color: var(--muted); font-size: 0.9rem; margin-top: 6px; }
+    .dish-foot { display: flex; justify-content: space-between; align-items: center; }
+    .weight { font-size: 0.82rem; color: var(--muted); }
+    .add-btn { padding: 8px 14px; font-size: 0.88rem; border-radius: 10px; }
+
+    /* Advantages */
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+    .feature { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+    .feature h3 { margin-bottom: 8px; font-size: 1.05rem; }
+    .feature p { color: var(--muted); font-size: 0.92rem; }
+
+    /* Contacts & Order */
+    .contacts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+    .box p { color: var(--muted); margin-bottom: 12px; }
+    .cart-list { display: grid; gap: 10px; margin: 14px 0 18px; }
+    .cart-item {
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--surface-2); padding: 10px 12px; border-radius: 10px; font-size: 0.92rem;
+    }
+    .cart-total { display: flex; justify-content: space-between; font-weight: 700; font-size: 1.05rem; margin-bottom: 14px; }
+
+    footer { border-top: 1px solid var(--border); padding: 28px 0; color: var(--muted); font-size: 0.9rem; }
+
+    @media (max-width: 820px) {
+      .hero-grid, .contacts-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo">КАЗАН <span>МАНГАЛ</span></div>
+      <nav class="nav-links">
+        <a href="#menu">Меню</a>
+        <a href="#about">О кафе</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a class="btn btn-primary" href="#contacts">Заказать / Бронь</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">С пылу с жару • Казан и мангал</div>
+          <h1>Сочный шашлык и блюда в казане с быстрой подачей</h1>
+          <p>
+            Готовим на живых углях и в чугунном казане. Соберите заказ в пару кликов и отправьте его
+            менеджеру в мессенджер или забронируйте столик на компанию.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#menu">Смотреть меню</a>
+            <a class="btn btn-ghost" href="#contacts">Забронировать стол</a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="stat"><span>Формат</span><strong>Кафе • На вынос</strong></div>
+          <div class="stat"><span>Угли</span><strong>Берёза / фруктовые</strong></div>
+          <div class="stat"><span>Среднее время</span><strong>от 20 минут</strong></div>
+          <div class="stat"><span>Карта Яндекс</span><strong>Прототип демо</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Меню</h2>
+            <p class="muted">Цены и граммовки — заглушки для демо, легко заменить под актуальный прайс</p>
+          </div>
+          <div class="tabs" id="tabs">
+            <button class="tab active" data-cat="all">Всё</button>
+            <button class="tab" data-cat="mangal">Мангал</button>
+            <button class="tab" data-cat="kazan">Казан</button>
+            <button class="tab" data-cat="sides">Гарниры и соусы</button>
+          </div>
+        </div>
+        <div class="menu-grid" id="menuGrid"></div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Почему выбирают «Казан Мангал»</h2>
+            <p class="muted">Главные акценты, которые можно подставить из отзывов на картах</p>
+          </div>
+        </div>
+        <div class="features">
+          <div class="feature">
+            <h3>Честные порции</h3>
+            <p>Сытные блюда для обеда, ужина и больших компаний без лишней воды.</p>
+          </div>
+          <div class="feature">
+            <h3>Огонь и дым</h3>
+            <p>Мясо маринуем заранее и жарим под заказ, чтобы сохранить сочность.</p>
+          </div>
+          <div class="feature">
+            <h3>Удобно с телефона</h3>
+            <p>Быстрый выбор позиций и готовый текст заявки без сложных форм.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts">
+      <div class="container contacts-grid">
+        <div class="box">
+          <h2>Ваш заказ / заявка</h2>
+          <p>Добавьте позиции из меню — ниже сформируется сумма и текст для отправки.</p>
+          <div class="cart-list" id="cartList">
+            <div class="cart-item"><span class="muted">Пока пусто</span></div>
+          </div>
+          <div class="cart-total">
+            <span>Итого:</span>
+            <span id="cartTotal">0 ₽</span>
+          </div>
+          <button class="btn btn-primary" id="copyOrderBtn" style="width:100%;">Скопировать заказ для отправки</button>
+          <p id="copyStatus" class="muted" style="margin-top:10px; font-size:0.85rem;"></p>
+        </div>
+
+        <div class="box">
+          <h2>Адрес и связь</h2>
+          <p><strong>Кафе «Казан Мангал»</strong></p>
+          <p>Адрес: уточнить по карточке Яндекс Карт (подставить точный адрес)</p>
+          <p>Режим работы: ежедневно (уточнить часы в карточке)</p>
+          <p>Телефон / WhatsApp / Telegram: добавить номер заведения</p>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;">
+            <a class="btn btn-ghost" href="https://yandex.ru/maps/org/kazan_mangal/198220208562/" target="_blank" rel="noopener">Открыть в Яндекс Картах</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Демо-прототип лендинга для «Казан Мангал». Контент и цены подлежат сверке с владельцем.
+    </div>
+  </footer>
+
+  <script>
+    const dishes = [
+      { id: 1, name: "Шашлык из свиной шеи", cat: "mangal", price: 420, weight: "200 г", desc: "Классический маринад, лук, зелень и лаваш." },
+      { id: 2, name: "Люля-кебаб из говядины", cat: "mangal", price: 390, weight: "180 г", desc: "Пряности, обжарка на углях, подаётся с соусом." },
+      { id: 3, name: "Узбекский плов в казане", cat: "kazan", price: 450, weight: "350 г", desc: "Рассыпчатый рис, говядина, морковь, зира и нут." },
+      { id: 4, name: "Казан-кебаб", cat: "kazan", price: 540, weight: "320 г", desc: "Румяный картофель и мясо с ароматом костра." },
+      { id: 5, name: "Картофель на углях с салом", cat: "sides", price: 240, weight: "220 г", desc: "Горячий гарнир с чесночным маслом." },
+      { id: 6, name: "Соус фирменный / Сацебели", cat: "sides", price: 90, weight: "60 г", desc: "Дополнение к мясу и лепёшке." }
+    ];
+
+    const cart = new Map();
+    const menuGrid = document.getElementById("menuGrid");
+    const cartList = document.getElementById("cartList");
+    const cartTotal = document.getElementById("cartTotal");
+    const copyStatus = document.getElementById("copyStatus");
+
+    function renderMenu(filter = "all") {
+      const items = filter === "all" ? dishes : dishes.filter(d => d.cat === filter);
+      menuGrid.innerHTML = items.map(d => `
+        <article class="dish">
+          <div>
+            <div class="dish-top">
+              <h3>${d.name}</h3>
+              <span class="price">${d.price} ₽</span>
+            </div>
+            <p>${d.desc}</p>
+          </div>
+          <div class="dish-foot">
+            <span class="weight">${d.weight}</span>
+            <button class="btn btn-ghost add-btn" onclick="addDish(${d.id})">+ В заказ</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function addDish(id) {
+      const dish = dishes.find(d => d.id === id);
+      if (!dish) return;
+      const current = cart.get(id) || { ...dish, qty: 0 };
+      current.qty += 1;
+      cart.set(id, current);
+      renderCart();
+    }
+
+    function removeDish(id) {
+      const current = cart.get(id);
+      if (!current) return;
+      if (current.qty <= 1) cart.delete(id);
+      else current.qty -= 1;
+      renderCart();
+    }
+
+    function renderCart() {
+      if (cart.size === 0) {
+        cartList.innerHTML = `<div class="cart-item"><span class="muted">Пока пусто</span></div>`;
+        cartTotal.textContent = "0 ₽";
+        return;
+      }
+      let total = 0;
+      cartList.innerHTML = [...cart.values()].map(item => {
+        total += item.price * item.qty;
+        return `
+          <div class="cart-item">
+            <span>${item.name} × ${item.qty}</span>
+            <div>
+              <strong style="margin-right:10px;">${item.price * item.qty} ₽</strong>
+              <button class="btn btn-ghost" style="padding:4px 9px;" onclick="removeDish(${item.id})">−</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+      cartTotal.textContent = `${total} ₽`;
+    }
+
+    document.getElementById("tabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab");
+      if (!btn) return;
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      btn.classList.add("active");
+      renderMenu(btn.dataset.cat);
+    });
+
+    document.getElementById("copyOrderBtn").addEventListener("click", async () => {
+      if (cart.size === 0) {
+        copyStatus.textContent = "Сначала добавьте хотя бы одно блюдо.";
+        return;
+      }
+      const lines = [...cart.values()].map(i => `• ${i.name} — ${i.qty} шт. (${i.price * i.qty} ₽)`);
+      const sum = [...cart.values()].reduce((acc, i) => acc + i.price * i.qty, 0);
+      const text = `Здравствуйте! Хочу оформить заказ в «Казан Мангал»:\n${lines.join("\n")}\nИтого: ${sum} ₽`;
+      try {
+        await navigator.clipboard.writeText(text);
+        copyStatus.textContent = "Текст заказа скопирован — можно вставлять в WhatsApp или Telegram.";
+      } catch {
+        copyStatus.textContent = text;
+      }
+    });
+
+    renderMenu();
+  </script>
+</body>
+</html>
